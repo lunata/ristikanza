@@ -204,7 +204,7 @@ s {
     padding-right: 20px;
 }
 
-.bible-search--wide .output-fields-e > div {
+.bible-search--wide .output-fields-e>div {
     margin-bottom: 0;
 }
 
@@ -268,6 +268,76 @@ s {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     line-height: 34px;
+}
+
+/* Форма поиска на карте: сетка вместо col-md-3 */
+.map-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 24px;
+    margin: 0;
+    align-items: end;
+}
+
+.map-search-row .map-search-col {
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    padding: 0;
+}
+
+.map-search-row .select2-container {
+    width: 100% !important;
+}
+
+.map-search-row .form-group .select2-container--default .select2-selection--single,
+.map-search-row .form-group .select2-container--default .select2-selection--multiple {
+    min-height: 38px;
+    box-sizing: border-box;
+}
+
+.map-search-row .help-block:empty {
+    display: none;
+}
+
+.map-search-row .map-search-actions {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.map-search-row .map-search-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 38px;
+    margin: 0;
+    padding: 0 18px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .map-search-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .map-search-row .map-search-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 1200px) {
+    .map-search-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+
+    .map-search-row .map-search-actions {
+        grid-column: auto;
+    }
 }
 
 /*
